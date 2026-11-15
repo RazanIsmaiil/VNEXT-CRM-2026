@@ -1,0 +1,21 @@
+# Build & Package folders
+bin/
+obj/
+out/
+dist/
+node_modules/
+*.zip
+*.cab
+
+# Environment & Secrets (Never commit credentials)
+.env
+*.pfx
+*.snk
+appsettings.Development.json
+local.settings.json
+
+# IDE & OS files
+.vs/
+.vscode/
+Thumbs.db
+.DS_Store
