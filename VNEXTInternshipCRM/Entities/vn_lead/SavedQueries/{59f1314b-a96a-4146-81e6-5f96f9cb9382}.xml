@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{59f1314b-a96a-4146-81e6-5f96f9cb9382}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="vn_topic" select="1" icon="1" preview="1">
+        <row name="result" id="vn_leadid">
+          <cell name="vn_firstname" width="103" />
+          <cell name="vn_lastname" width="102" />
+          <cell name="vn_companyname" width="132" />
+          <cell name="vn_email" width="100" />
+          <cell name="vn_leadsource" width="111" />
+          <cell name="vn_leadstatus" width="106" />
+          <cell name="vn_rating" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical" distinct="true">
+        <entity name="vn_lead">
+          <attribute name="vn_leadid" />
+          <attribute name="vn_firstname" />
+          <attribute name="vn_lastname" />
+          <attribute name="vn_companyname" />
+          <attribute name="vn_email" />
+          <attribute name="vn_leadsource" />
+          <attribute name="vn_leadstatus" />
+          <attribute name="vn_rating" />
+          <filter type="and">
+            <condition attribute="vn_leadstatus" operator="ne" value="100000002" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Leads" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

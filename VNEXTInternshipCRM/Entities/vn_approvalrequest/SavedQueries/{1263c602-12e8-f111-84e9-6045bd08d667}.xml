@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{1263c602-12e8-f111-84e9-6045bd08d667}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="vn_title" select="1" icon="1" preview="1">
+        <row name="result" id="vn_approvalrequestid">
+          <cell name="vn_title" width="200" />
+          <cell name="vn_opportunityid" width="109" />
+          <cell name="vn_approvalreason" width="138" />
+          <cell name="vn_requestedbyid" width="119" />
+          <cell name="vn_requeststatus" width="123" />
+          <cell name="vn_approverid" width="100" />
+          <cell name="createdon" width="105" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="vn_approvalrequest">
+          <attribute name="vn_title" />
+          <attribute name="vn_approvalrequestid" />
+          <attribute name="vn_opportunityid" />
+          <attribute name="vn_approvalreason" />
+          <attribute name="vn_requestedbyid" />
+          <attribute name="vn_requeststatus" />
+          <attribute name="vn_approverid" />
+          <attribute name="createdon" />
+          <filter type="and">
+            <condition attribute="vn_requeststatus" operator="eq" value="100000000" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Pending Approvals" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

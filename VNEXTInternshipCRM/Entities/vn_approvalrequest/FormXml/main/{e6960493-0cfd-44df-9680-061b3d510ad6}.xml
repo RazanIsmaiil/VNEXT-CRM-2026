@@ -1,0 +1,164 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{e6960493-0cfd-44df-9680-061b3d510ad6}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{32533A16-EECB-4C19-83E1-C4255B7C6E51}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{CD38699E-BF1B-4116-AD69-901AC1399B8B}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{F110875D-51A8-47BA-AAA8-D37B61E7DE87}">
+                        <labels>
+                          <label description="Title" languagecode="1033" />
+                        </labels>
+                        <control id="vn_title" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="vn_title" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b9ff158c-46a4-416e-9101-f855e7a8341e}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Opportunity" languagecode="1033" />
+                        </labels>
+                        <control id="vn_opportunityid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="vn_opportunityid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{73a4a484-9e62-4ab3-a6d6-76252b1a7ac4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Approval Reason" languagecode="1033" />
+                        </labels>
+                        <control id="vn_approvalreason" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="vn_approvalreason" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2e5ef18e-f9d8-4974-862d-4888774a4f25}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Requested By" languagecode="1033" />
+                        </labels>
+                        <control id="vn_requestedbyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="vn_requestedbyid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ad2bd1d2-201d-4d51-a11b-1b2808406773}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Request Status" languagecode="1033" />
+                        </labels>
+                        <control id="vn_requeststatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="vn_requeststatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6cd289b9-688b-4d67-a06d-7e2637aafe24}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Approver" languagecode="1033" />
+                        </labels>
+                        <control id="vn_approverid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="vn_approverid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fbca92df-ba3c-43da-9ada-7fd1c551fa4c}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Created On" languagecode="1033" />
+                        </labels>
+                        <control id="createdon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="createdon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4f3edd76-d12a-4d2f-a57e-5a3091af0319}" locklevel="0" colspan="1" rowspan="1" visible="false">
+                        <labels>
+                          <label description="Status" languagecode="1033" />
+                        </labels>
+                        <control id="statecode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statecode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{438e1871-45f0-4137-948a-fabac7e5e41c}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Decision Notes" languagecode="1033" />
+                        </labels>
+                        <control id="vn_decisionnotes" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="vn_decisionnotes" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{190594CE-4333-4098-92D6-9851B397401C}" visible="false">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{c128fe57-ab3f-4d06-b7d3-bf2475e5cbbb}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{e374b929-e1dd-4c35-ba92-4921f40e6d79}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{7a1d6e75-bdf3-424a-8c45-5073513e72c9}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{399dff41-9a5e-411a-838a-91128add2c13}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{662418d2-d889-428d-9181-0d1ee55344b5}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{da47de2c-bd2e-488e-b011-7562c9598110}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{d1a2df6a-6bc4-49e1-b341-e28a2dc95eb2}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{bd374270-e20a-4880-a466-28cbebe19d04}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

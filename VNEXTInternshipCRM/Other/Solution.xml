@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml version="9.2.26103.175" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26103.175" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26103.00175">
+  <SolutionManifest>
+    <UniqueName>VNEXTInternshipCRM</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="VNEXTInternshipCRM" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions />
+    <Version>1.0.0.0</Version>
+    <Managed>0</Managed>
+    <Publisher>
+      <UniqueName>vnext</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="VNEXT" languagecode="1033" />
+      </LocalizedNames>
+      <Descriptions />
+      <EMailAddress xsi:nil="true"></EMailAddress>
+      <SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>
+      <CustomizationPrefix>vn</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>12744</CustomizationOptionValuePrefix>
+      <Addresses>
+        <Address>
+          <AddressNumber>1</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+        <Address>
+          <AddressNumber>2</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+      </Addresses>
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="1" schemaName="account" behavior="2" />
+      <RootComponent type="1" schemaName="contact" behavior="2" />
+      <RootComponent type="1" schemaName="systemuser" behavior="1" />
+      <RootComponent type="1" schemaName="task" behavior="2" />
+      <RootComponent type="1" schemaName="vn_approvalrequest" behavior="0" />
+      <RootComponent type="1" schemaName="vn_lead" behavior="0" />
+      <RootComponent type="1" schemaName="vn_opportunity" behavior="0" />
+      <RootComponent type="1" schemaName="vn_opportunityline" behavior="0" />
+      <RootComponent type="1" schemaName="vn_product" behavior="0" />
+      <RootComponent type="29" id="{0a6a9e14-13e8-f111-84e9-6045bd08d667}" behavior="0" />
+      <RootComponent type="29" id="{278d85bf-25e4-f111-84ea-6045bd08d667}" behavior="0" />
+      <RootComponent type="29" id="{a3b5e507-41e7-f111-84e9-6045bd08d667}" behavior="0" />
+      <RootComponent type="29" id="{bcecc374-0de8-f111-84e9-6045bd08d667}" behavior="0" />
+      <RootComponent type="29" id="{ca290f36-09e8-f111-84e9-6045bd08d667}" behavior="0" />
+      <RootComponent type="62" schemaName="vn_VNEXTSalesCRM" behavior="0" />
+      <RootComponent type="80" schemaName="vn_VNEXTSalesCRM" behavior="0" />
+      <RootComponent type="9" schemaName="vn_choiceaccount" behavior="0" />
+      <RootComponent type="9" schemaName="vn_choiceapprovalreason" behavior="0" />
+      <RootComponent type="9" schemaName="vn_choiceapprovalstatus" behavior="0" />
+      <RootComponent type="9" schemaName="vn_choicecontact" behavior="0" />
+      <RootComponent type="9" schemaName="vn_choicedisqualificationreason" behavior="0" />
+      <RootComponent type="9" schemaName="vn_choiceindustry" behavior="0" />
+      <RootComponent type="9" schemaName="vn_choiceleadsource" behavior="0" />
+      <RootComponent type="9" schemaName="vn_choiceleadstatus" behavior="0" />
+      <RootComponent type="9" schemaName="vn_choicelossreason" behavior="0" />
+      <RootComponent type="9" schemaName="vn_choicerating" behavior="0" />
+      <RootComponent type="9" schemaName="vn_choicerequeststatus" behavior="0" />
+      <RootComponent type="9" schemaName="vn_choicestage" behavior="0" />
+      <RootComponent type="9" schemaName="vn_choicestatus" behavior="0" />
+    </RootComponents>
+    <MissingDependencies>
+      <MissingDependency>
+        <Required type="1" schemaName="systemuser" displayName="SystemUser" parentSchemaName="" solution="msdyn_PowerAdminSettingsEmail (2.2.3602.1)" />
+        <Dependent type="1" schemaName="systemuser" displayName="SystemUser" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)">
+          <package appName="AppModule Web Resources Package" version="2.5">AppModuleWebResources (2.5)</package>
+        </Required>
+        <Dependent type="80" schemaName="vn_VNEXTSalesCRM" displayName="VNEXT Sales CRM" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.28)" id.uniquename="AppChannel">
+          <package appName="PowerAppsAppFramework Package" version="1.0.0.30">PowerAppsAppFramework_Anchor (1.0.0.30)</package>
+        </Required>
+        <Dependent type="AppSetting" displayName="parentappmoduleid.uniquename=vn_VNEXTSalesCRM,settingdefinitionid.uniquename=AppChannel" id.parentappmoduleid.uniquename="vn_VNEXTSalesCRM" id.settingdefinitionid.uniquename="AppChannel" />
+      </MissingDependency>
+    </MissingDependencies>
+  </SolutionManifest>
+</ImportExportXml>
