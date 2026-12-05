@@ -10,11 +10,14 @@
     <layoutxml>
       <grid name="resultset" jump="vn_topic" select="1" icon="1" preview="1">
         <row name="result" id="vn_opportunityid">
-          <cell name="vn_topic" width="200" />
+          <cell name="vn_topic" width="82" />
           <cell name="vn_accountid" width="103" />
           <cell name="vn_estimatedamount" width="146" />
           <cell name="vn_stage" width="100" />
           <cell name="vn_approvalstatus" width="131" />
+          <cell name="ownerid" width="100" />
+          <cell name="vn_actualamount" width="127" />
+          <cell name="vn_maxdiscount" width="120" />
         </row>
       </grid>
     </layoutxml>
@@ -28,9 +31,12 @@
           <attribute name="vn_estimatedamount" />
           <attribute name="vn_stage" />
           <attribute name="vn_approvalstatus" />
+          <attribute name="ownerid" />
+          <attribute name="vn_actualamount" />
           <filter type="and">
             <condition attribute="vn_approvalstatus" operator="eq" value="100000001" />
           </filter>
+          <attribute name="vn_maxdiscount" />
         </entity>
       </fetch>
     </fetchxml>

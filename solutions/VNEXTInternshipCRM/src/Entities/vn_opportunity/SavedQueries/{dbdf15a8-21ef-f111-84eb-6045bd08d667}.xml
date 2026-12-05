@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{dbdf15a8-21ef-f111-84eb-6045bd08d667}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="vn_topic" select="1" icon="1" preview="1">
+        <row name="result" id="vn_opportunityid">
+          <cell name="vn_topic" width="200" />
+          <cell name="vn_accountid" width="103" />
+          <cell name="vn_stage" width="100" />
+          <cell name="vn_actualamount_base" width="167" />
+          <cell name="vn_estimatedclosedate" width="162" />
+          <cell name="ownerid" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="vn_opportunity">
+          <attribute name="vn_topic" />
+          <attribute name="vn_opportunityid" />
+          <attribute name="vn_accountid" />
+          <attribute name="vn_stage" />
+          <attribute name="vn_actualamount_base" />
+          <attribute name="vn_estimatedclosedate" />
+          <attribute name="ownerid" />
+          <filter type="and">
+            <condition attribute="vn_status" operator="eq" value="100000000" />
+            <condition attribute="vn_estimatedclosedate" operator="eq" value="2026-12-03T00:00:00" />
+          </filter>
+          <order attribute="vn_estimatedclosedate" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Closing This Month" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

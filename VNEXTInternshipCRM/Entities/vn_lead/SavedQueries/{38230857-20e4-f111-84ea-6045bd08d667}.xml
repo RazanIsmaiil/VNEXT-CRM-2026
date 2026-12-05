@@ -13,9 +13,12 @@
           <cell name="vn_firstname" width="103" />
           <cell name="vn_lastname" width="102" />
           <cell name="vn_companyname" width="132" />
+          <cell name="vn_topic" width="100" />
+          <cell name="ownerid" width="100" />
           <cell name="vn_qualifiedaccountid" width="144" />
           <cell name="vn_qualifiedopportunityid" width="165" />
           <cell name="vn_qualifiedon" width="114" />
+          <cell name="vn_rating" width="100" />
         </row>
       </grid>
     </layoutxml>
@@ -29,10 +32,13 @@
           <attribute name="vn_companyname" />
           <attribute name="vn_qualifiedaccountid" />
           <attribute name="vn_qualifiedopportunityid" />
+          <attribute name="vn_qualifiedon" />
+          <attribute name="vn_topic" />
+          <attribute name="ownerid" />
+          <attribute name="vn_rating" />
           <filter type="and">
             <condition attribute="vn_leadstatus" operator="eq" value="100000002" />
           </filter>
-          <attribute name="vn_qualifiedon" />
         </entity>
       </fetch>
     </fetchxml>

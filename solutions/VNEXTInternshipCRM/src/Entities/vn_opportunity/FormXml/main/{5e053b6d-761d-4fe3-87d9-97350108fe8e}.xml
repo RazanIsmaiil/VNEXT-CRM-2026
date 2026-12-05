@@ -5,9 +5,9 @@
     <IntroducedVersion>1.0</IntroducedVersion>
     <FormPresentation>1</FormPresentation>
     <FormActivationState>1</FormActivationState>
-    <form>
+    <form headerdensity="HighWithControls">
       <tabs>
-        <tab verticallayout="true" id="{f842a9ee-738a-4a62-83d3-4c6af7690019}" IsUserDefined="1">
+        <tab verticallayout="true" id="{f842a9ee-738a-4a62-83d3-4c6af7690019}" IsUserDefined="1" name="tab_general">
           <labels>
             <label description="General" languagecode="1033" />
           </labels>
@@ -20,19 +20,99 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{63ca5ab1-907e-46ac-b6ee-8e0be8107699}">
-                        <labels>
-                          <label description="Topic" languagecode="1033" />
-                        </labels>
-                        <control id="vn_topic" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="vn_topic" />
-                      </cell>
-                    </row>
-                    <row>
-                      <cell id="{37006141-082a-48ef-882c-b6c907b156df}">
+                      <cell id="{37006141-082a-48ef-882c-b6c907b156df}" visible="false" showlabel="true">
                         <labels>
                           <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7c83a32f-d123-41a8-be6e-fc1d4cc8697a}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Topic" languagecode="1033" />
+                        </labels>
+                        <control id="vn_topic" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="vn_topic" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{dc2800e6-ca9a-4195-b7ac-24091fc620bd}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Account Id" languagecode="1033" />
+                        </labels>
+                        <control id="vn_accountid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="vn_accountid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4dd45c86-2d86-48eb-b1c9-ccd40619c581}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Primary Contact Id" languagecode="1033" />
+                        </labels>
+                        <control id="vn_primarycontactid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="vn_primarycontactid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0251ab64-6a53-494a-b593-cfd48e02114d}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Originating Lead Id" languagecode="1033" />
+                        </labels>
+                        <control id="vn_originatingleadid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="vn_originatingleadid" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0ea1d091-cd9f-4256-b8e7-bcc42cea9b4c}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Probability" languagecode="1033" />
+                        </labels>
+                        <control id="vn_probability" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="vn_probability" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fb7f476b-cbbb-40bc-b799-5f4977879fc3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Next Step" languagecode="1033" />
+                        </labels>
+                        <control id="vn_nextstep" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="vn_nextstep" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b953862f-5ef5-4d15-aa1d-c3a79c61c067}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Status" languagecode="1033" />
+                        </labels>
+                        <control id="vn_status" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="vn_status" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{cafe6342-87b3-411a-b3eb-d4dbc6ccfb5b}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Approval Status" languagecode="1033" />
+                        </labels>
+                        <control id="vn_approvalstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="vn_approvalstatus" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{77035190-7492-45b3-8b1e-15c11c454448}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Actual Amount" languagecode="1033" />
+                        </labels>
+                        <control id="vn_actualamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="vn_actualamount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{337a4229-c0d5-457d-a9bf-98dddb351270}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Actual Close date" languagecode="1033" />
+                        </labels>
+                        <control id="vn_actualclosedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="vn_actualclosedate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{611f62ff-1a53-47fc-b5cb-3cd72114e56f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Loss Reason" languagecode="1033" />
+                        </labels>
+                        <control id="vn_lossreason" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="vn_lossreason" disabled="false" />
                       </cell>
                     </row>
                   </rows>
@@ -41,7 +121,156 @@
             </column>
           </columns>
         </tab>
+        <tab name="tab_3" id="26ec089c-8f95-45d9-9012-bee3981a1ad0" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Products &amp; Lines" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="tab_products_lines" id="9fc7c3b8-a7f7-4b78-903b-9ed5292e05ec" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Products &amp; Lines" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{f05d7b6b-bd90-42de-a578-c4860e96edac}" rowspan="4" colspan="1" auto="false">
+                        <labels>
+                          <label description="Opportunity Lines" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="subgrid_opportunity_lines" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>vn_opportunityline_opportunityid_vn_opportunity</RelationshipName>
+                            <TargetEntityType>vn_opportunityline</TargetEntityType>
+                            <ViewId>{8A8AD703-3DE7-48F2-B730-E0C3F408212E}</ViewId>
+                            <ViewIds>{8A8AD703-3DE7-48F2-B730-E0C3F408212E}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_approvals" id="e8a75cd1-0ee4-4321-a74c-54d5fd55cdf4" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Approvals" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="subgrid_approval_requests" id="5984fe3e-2e89-4939-b5c4-b126edd4742b" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Approval Requests" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{27dd2d9c-afbe-4d30-8d7f-8e4f13dc0a21}" rowspan="4" colspan="1" auto="false">
+                        <labels>
+                          <label description="Approval Requests" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="subgrid_approval_requests" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>vn_approvalrequest_opportunityid_vn_opportunity</RelationshipName>
+                            <TargetEntityType>vn_approvalrequest</TargetEntityType>
+                            <ViewId>{460C702F-2258-4CE4-A2FF-028D99D6EC1D}</ViewId>
+                            <ViewIds>{460C702F-2258-4CE4-A2FF-028D99D6EC1D}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
       </tabs>
+      <header id="{a1168668-42a8-49e0-8a1c-e0c131b66799}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{f3fb4d71-cd25-4435-9024-a1b9bb7f881b}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{5cb14b58-1dda-464d-9b5e-f622c3a540cf}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{bdf35707-8f8e-45d4-8e74-8425afb66848}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{8dccc0d9-e982-40aa-9feb-187cd1b42c09}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Stage" languagecode="1033" />
+              </labels>
+              <control id="header_vn_stage" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="vn_stage" disabled="false" />
+            </cell>
+            <cell id="{ebf6729c-cc5d-4fe7-830c-79cb1de67876}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Estimated Amount" languagecode="1033" />
+              </labels>
+              <control id="header_vn_estimatedamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="vn_estimatedamount" disabled="false" />
+            </cell>
+            <cell id="{1b4f5251-cad4-41ca-b2cb-a732d64e858e}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Estimated Close Date" languagecode="1033" />
+              </labels>
+              <control id="header_vn_estimatedclosedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="vn_estimatedclosedate" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{74f004bb-5318-4eb4-89be-8cd1ef9e0f91}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{132320bc-1886-419e-bd12-7b7cf3b3ebc2}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{fe948128-505f-443c-9270-b41f2571d1ce}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{811c9c67-27d1-48d1-9df1-7f05b1b7f0aa}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
     </form>
     <IsCustomizable>1</IsCustomizable>
     <CanBeDeleted>1</CanBeDeleted>

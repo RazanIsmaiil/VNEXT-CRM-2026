@@ -1,0 +1,126 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "vn_sharedcommondataserviceforapps_2fda9"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Opportunity_Line_Discount_Exceeds_15_Percent": {
+          "metadata": {
+            "operationMetadataId": "e3f82ad5-fbeb-4526-8cd6-2ebb7b5c6833"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "vn_opportunityline",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "vn_discountpercent",
+              "subscriptionRequest/filterexpression": "vn_discountpercent gt 15"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_Opportunity_Details": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "95f64cb9-cbdb-4a66-828d-8fc7d390141f"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "vn_opportunities",
+              "recordId": "@triggerOutputs()?['body/_vn_opportunityid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Create_Approval_Request": {
+          "runAfter": {
+            "Get_Opportunity_Details": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0fc1891d-8393-486c-b5e2-f34e71dca5a2"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "vn_approvalrequests",
+              "item/vn_approvalreason": 100000000,
+              "item/vn_opportunityid@odata.bind": "vn_opportunities(@{outputs('Get_Opportunity_Details')?['body/vn_opportunityid']})",
+              "item/vn_requestedbyid@odata.bind": "systemusers(@{outputs('Get_Opportunity_Details')?['body/_modifiedby_value']})",
+              "item/vn_requeststatus": 100000000,
+              "item/vn_title": "Discount Approval -@{outputs('Get_Opportunity_Details')?['body/vn_topic']}"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Update_Opportunity_Approval_Status": {
+          "runAfter": {
+            "Create_Approval_Request": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0caabd78-bc89-4a17-b106-01e011329e24"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "vn_opportunities",
+              "recordId": "@triggerOutputs()?['body/_vn_opportunityid_value']",
+              "item/vn_approvalstatus": 100000001
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

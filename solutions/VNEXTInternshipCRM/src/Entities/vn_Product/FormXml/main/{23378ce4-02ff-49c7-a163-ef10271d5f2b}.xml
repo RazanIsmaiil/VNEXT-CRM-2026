@@ -5,7 +5,7 @@
     <IntroducedVersion>1.0</IntroducedVersion>
     <FormPresentation>1</FormPresentation>
     <FormActivationState>1</FormActivationState>
-    <form>
+    <form headerdensity="HighWithControls">
       <tabs>
         <tab verticallayout="true" id="{034F77B4-BC86-4103-84E9-C1102AB06406}" IsUserDefined="1">
           <labels>
@@ -27,7 +27,31 @@
                         <control id="vn_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="vn_name" />
                       </cell>
                     </row>
-                    <row></row>
+                    <row />
+                    <row>
+                      <cell id="{2b613d59-39e9-4fbd-a0a6-2f97b756f547}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="SKU" languagecode="1033" />
+                        </labels>
+                        <control id="vn_sku" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="vn_sku" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4688750c-f139-49da-a1fa-f3e8003ba69a}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Unit Price" languagecode="1033" />
+                        </labels>
+                        <control id="vn_unitprice" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="vn_unitprice" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a4268c29-b9a8-404c-8ec4-487f5844d780}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Status" languagecode="1033" />
+                        </labels>
+                        <control id="statecode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statecode" disabled="false" />
+                      </cell>
+                    </row>
                   </rows>
                 </section>
               </sections>
@@ -35,6 +59,57 @@
           </columns>
         </tab>
       </tabs>
+      <header id="{620b5add-a769-49b1-8c29-ccb6f4d0c1d9}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{d0f56e76-2bc2-4ca3-9118-354c39588c23}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{18087af0-9132-40d6-82f9-51f3a5e82124}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{78d0c0a6-d6b6-486a-a58c-8ac26b80722b}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{6aaada0b-e278-41d2-accf-1e6c7f8d1780}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Unit Price" languagecode="1033" />
+              </labels>
+              <control id="header_vn_unitprice" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="vn_unitprice" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{11b8deff-5cee-4660-b212-9006292a2e7c}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{3fd59068-ff40-4a69-9edd-0db24e4002f7}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{b04996c1-eee3-4e0f-a9a1-4ab626dd20b8}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{370a27ac-9a0a-4e6c-b826-c7b0f313f334}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
     </form>
     <IsCustomizable>1</IsCustomizable>
     <CanBeDeleted>1</CanBeDeleted>

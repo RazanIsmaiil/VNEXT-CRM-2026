@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{1630d226-1828-48ac-b91c-23748d09b61f}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{16e589a0-d3c8-4afb-acce-c5710c06a0d5}" name="StageStep3" locklevel="0" expanded="true" visible="false" labelid="{debe46c7-f200-472c-b970-09e9feb85f09}">
+          <labels>
+            <label description="New Stage" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{576a8fd6-7656-a5ab-0f0d-50a20c0a2b4a}" name="StageStep3_section1" labelid="{4b68fd96-4f24-4ec7-9bbd-2e282d655596}">
+                  <labels>
+                    <label description="New Stage" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9cbacaf3-1c45-4b36-bdf6-41216e09926f}" showlabel="true" visible="true" labelid="{00dcb6fe-0cd9-480f-9a5e-f657d03dc849}">
+                        <labels>
+                          <label description="Topic" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_topic" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="vn_topic" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

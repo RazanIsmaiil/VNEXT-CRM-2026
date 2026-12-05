@@ -11,18 +11,26 @@
       <grid name="resultset" jump="vn_topic" select="1" icon="1" preview="1">
         <row name="result" id="vn_opportunityid">
           <cell name="vn_topic" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="vn_accountid" width="103" />
+          <cell name="vn_stage" width="100" />
+          <cell name="vn_estimatedamount" width="146" />
+          <cell name="vn_estimatedclosedate" width="162" />
+          <cell name="vn_approvalstatus" width="131" />
         </row>
       </grid>
     </layoutxml>
     <querytype>0</querytype>
     <fetchxml>
-      <fetch version="1.0" mapping="logical">
+      <fetch version="1.0" mapping="logical" distinct="true">
         <entity name="vn_opportunity">
           <attribute name="vn_opportunityid" />
           <attribute name="vn_topic" />
-          <attribute name="createdon" />
           <order attribute="vn_topic" descending="false" />
+          <attribute name="vn_accountid" />
+          <attribute name="vn_stage" />
+          <attribute name="vn_estimatedamount" />
+          <attribute name="vn_estimatedclosedate" />
+          <attribute name="vn_approvalstatus" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>

@@ -1,0 +1,178 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "vn_sharedcommondataserviceforapps_2fda9"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "67cc7c43-effd-4502-ac56-dd84d50ab4b5"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "vn_opportunityline",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "vn_quantity,vn_unitprice,vn_discountpercent"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Calculate_Line_Amount": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "a4f684ab-89ed-45aa-8860-0c41abb72d36"
+          },
+          "type": "Compose",
+          "inputs": "@mul(mul(float(coalesce(triggerOutputs()?['body/vn_quantity'], 0)), float(coalesce(triggerOutputs()?['body/vn_unitprice'], 0))), sub(1, div(float(coalesce(triggerOutputs()?['body/vn_discountpercent'], 0)), 100)))"
+        },
+        "Update_Line_Amount": {
+          "runAfter": {
+            "Calculate_Line_Amount": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f3f82f76-4444-498a-bc71-6352e3cdb655"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "vn_opportunitylines",
+              "recordId": "@triggerOutputs()?['body/vn_opportunitylineid']",
+              "item/vn_extendedamount": "@outputs('Calculate_Line_Amount')"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Initialize_Total_Amount": {
+          "runAfter": {
+            "Update_Line_Amount": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "90e3e9de-261f-4675-b550-c66607b7c68d"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varTotalAmount",
+                "type": "float"
+              }
+            ]
+          }
+        },
+        "Get_Sibling_Opportunity_Lines": {
+          "runAfter": {
+            "Initialize_Total_Amount": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "31152cb0-a2a3-4fea-8838-9c3445d709fe"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "vn_opportunitylines",
+              "$filter": "_vn_opportunityid_value eq @{triggerOutputs()?['body/_vn_opportunityid_value']}"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each": {
+          "foreach": "@outputs('Get_Sibling_Opportunity_Lines')?['body/value']",
+          "actions": {
+            "Increment_variable": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "387f569f-b1f2-4aad-9c3f-a693d44ebdcd"
+              },
+              "type": "IncrementVariable",
+              "inputs": {
+                "name": "varTotalAmount",
+                "value": "@items('Apply_to_each')?['vn_extendedamount']"
+              }
+            }
+          },
+          "runAfter": {
+            "Get_Sibling_Opportunity_Lines": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f38e3b3f-06c9-4708-b490-fd9034c72d14"
+          },
+          "type": "Foreach"
+        },
+        "Update_Opportunity_Total": {
+          "runAfter": {
+            "Apply_to_each": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ea81e1b9-1494-4601-b251-a5ed82d1b213"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "vn_opportunities",
+              "recordId": "@triggerOutputs()?['body/_vn_opportunityid_value']",
+              "item/vn_estimatedamount": "@variables('varTotalAmount')"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

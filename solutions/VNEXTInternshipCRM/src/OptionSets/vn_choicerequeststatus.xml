@@ -38,6 +38,14 @@
     </option>
     <option value="100000003" ExternalValue="" IsHidden="0">
       <labels>
+        <label description="Superseded" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="100000005" ExternalValue="" IsHidden="0">
+      <labels>
         <label description="Cancelled" languagecode="1033" />
       </labels>
       <Descriptions>

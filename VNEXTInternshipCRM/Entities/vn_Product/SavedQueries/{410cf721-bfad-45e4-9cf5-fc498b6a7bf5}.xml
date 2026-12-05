@@ -13,6 +13,8 @@
           <cell name="vn_name" width="197" />
           <cell name="vn_sku" width="100" />
           <cell name="vn_unitprice" width="100" />
+          <cell name="transactioncurrencyid" width="100" />
+          <cell name="statecode" width="100" />
         </row>
       </grid>
     </layoutxml>
@@ -28,6 +30,8 @@
           </filter>
           <attribute name="vn_sku" />
           <attribute name="vn_unitprice" />
+          <attribute name="transactioncurrencyid" />
+          <attribute name="statecode" />
         </entity>
       </fetch>
     </fetchxml>

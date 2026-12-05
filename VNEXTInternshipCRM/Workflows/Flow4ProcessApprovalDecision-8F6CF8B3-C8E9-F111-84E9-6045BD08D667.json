@@ -1,0 +1,220 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "vn_sharedcommondataserviceforapps_2fda9"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "vn_sharedoffice365_29e72"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Approval_Request_Decision_is_Made": {
+          "metadata": {
+            "operationMetadataId": "8e078eac-c34e-4c96-aeb4-6bd793a0888d"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "vn_approvalrequest",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "vn_requeststatus",
+              "subscriptionRequest/filterexpression": "vn_requeststatus eq 100000001 or vn_requeststatus eq 100000002"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_Opportunity_Details": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "463483d4-c3ea-4826-802c-879109379eee"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "vn_opportunities",
+              "recordId": "@triggerOutputs()?['body/_vn_opportunityid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Get_Requester_Details": {
+          "runAfter": {
+            "Get_Opportunity_Details": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9ae1f2aa-a1fe-49b3-9966-eb5de35f8db0"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "systemusers",
+              "recordId": "@triggerOutputs()?['body/_vn_requestedbyid_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Check_Approval_Decision": {
+          "actions": {
+            "Set_Opportunity_Approved": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "48d1c367-4036-44bc-ada9-46f1b1adb5a9"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "vn_opportunities",
+                  "recordId": "@outputs('Get_Opportunity_Details')?['body/vn_opportunityid']",
+                  "item/vn_approvalstatus": 100000002
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Send_Approved_Email": {
+              "runAfter": {
+                "Set_Opportunity_Approved": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "af4a1941-a63f-42e0-9b72-04aeccd752f3"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                },
+                "parameters": {
+                  "emailMessage/To": "@outputs('Get_Requester_Details')?['body/internalemailaddress']",
+                  "emailMessage/Subject": "Approved: Discount Request for@{outputs('Get_Opportunity_Details')?['body/vn_topic']}",
+                  "emailMessage/Body": "<p><br>\nYour discount request for Opportunity: @{outputs('Get_Opportunity_Details')?['body/vn_topic']} has been approved.<br>\n<br>\nApprover Notes:@{coalesce(triggerOutputs()?['body/vn_decisionnotes'], 'No notes provided')}</p>",
+                  "emailMessage/Importance": "Normal"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Get_Requester_Details": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Set_Opportunity_Rejected": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "bae178ff-8842-4cfd-9999-975e2174a556"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateOnlyRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "vn_opportunities",
+                    "recordId": "@outputs('Get_Opportunity_Details')?['body/vn_opportunityid']",
+                    "item/vn_approvalstatus": 100000003
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Send_Rejected_Email": {
+                "runAfter": {
+                  "Set_Opportunity_Rejected": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "2b568da9-3302-4075-84cb-1890daa57e17"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_office365",
+                    "operationId": "SendEmailV2",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                  },
+                  "parameters": {
+                    "emailMessage/To": "@outputs('Get_Requester_Details')?['body/internalemailaddress']",
+                    "emailMessage/Subject": "Rejected: Discount Request for @{outputs('Get_Opportunity_Details')?['body/vn_topic']}",
+                    "emailMessage/Body": "<p><br>\nYour discount request for Opportunity: @{outputs('Get_Opportunity_Details')?['body/vn_topic']} has been rejected.<br>\n<br>\nApprover Notes:@{coalesce(triggerOutputs()?['body/vn_decisionnotes'], 'No notes provided')}</p>",
+                    "emailMessage/Importance": "Normal"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/_vn_requeststatus_label']",
+              "Approved"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "74c9980f-5888-4d25-8d83-20ff68664bcb"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

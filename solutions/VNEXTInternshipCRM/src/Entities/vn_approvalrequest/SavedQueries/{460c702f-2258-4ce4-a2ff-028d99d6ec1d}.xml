@@ -10,8 +10,13 @@
     <layoutxml>
       <grid name="resultset" jump="vn_title" select="1" icon="1" preview="1">
         <row name="result" id="vn_approvalrequestid">
-          <cell name="vn_title" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="vn_title" width="106" />
+          <cell name="vn_opportunityid" width="109" />
+          <cell name="vn_approvalreason" width="138" />
+          <cell name="vn_requestedbyid" width="119" />
+          <cell name="vn_requeststatus" width="123" />
+          <cell name="vn_approverid" width="100" />
+          <cell name="createdon" width="105" />
         </row>
       </grid>
     </layoutxml>
@@ -21,11 +26,16 @@
         <entity name="vn_approvalrequest">
           <attribute name="vn_approvalrequestid" />
           <attribute name="vn_title" />
-          <attribute name="createdon" />
           <order attribute="vn_title" descending="false" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="vn_opportunityid" />
+          <attribute name="vn_requeststatus" />
+          <attribute name="vn_approverid" />
+          <attribute name="createdon" />
+          <attribute name="vn_approvalreason" />
+          <attribute name="vn_requestedbyid" />
         </entity>
       </fetch>
     </fetchxml>

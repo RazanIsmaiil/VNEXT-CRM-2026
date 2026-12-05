@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{4b49d71c-26ef-f111-84eb-6045bd08d667}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="name" select="1" icon="1" preview="1">
+        <row name="result" id="accountid">
+          <cell name="name" width="183" />
+          <cell name="creditlimit" width="144" />
+          <cell name="numberofemployees" width="181" />
+          <cell name="telephone1" width="138" />
+          <cell name="address1_city" width="200" />
+          <cell name="vn_industry" width="100" />
+          <cell name="primarycontactid" width="133" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="account">&lt;attribute name="name" /&gt;&lt;attribute name="creditlimit" /&gt;&lt;attribute name="numberofemployees" /&gt;&lt;attribute name="telephone1" /&gt;&lt;attribute name="address1_city" /&gt;
+        <attribute name="name" /><attribute name="creditlimit" /><attribute name="numberofemployees" /><attribute name="telephone1" /><attribute name="address1_city" /><attribute name="accountid" /><attribute name="vn_industry" /><attribute name="primarycontactid" /><filter type="and"><condition attribute="ownerid" operator="eq-userid" /><condition attribute="statecode" operator="eq" value="0" /></filter><order attribute="name" descending="false" /></entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="My Active Accounts" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

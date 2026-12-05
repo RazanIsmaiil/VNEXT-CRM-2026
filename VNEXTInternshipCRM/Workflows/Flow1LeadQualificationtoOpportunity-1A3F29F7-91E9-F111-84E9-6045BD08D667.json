@@ -1,0 +1,163 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "vn_sharedcommondataserviceforapps_2fda9"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "3829c6ee-29f8-46cd-9e0f-005caded1fa1"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "vn_lead",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "vn_leadstatus",
+              "subscriptionRequest/filterexpression": "vn_leadstatus eq 100000002"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Create_Account": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "ad971a35-1bca-40ed-898a-aa423f531791"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "item/name": "@triggerOutputs()?['body/vn_companyname']",
+              "item/telephone1": "@triggerOutputs()?['body/vn_phone']",
+              "item/emailaddress1": "@triggerOutputs()?['body/vn_email']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Create_Contact": {
+          "runAfter": {
+            "Create_Account": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e242b92f-4c8a-4727-a8b9-9f7f1bf6bef2"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "contacts",
+              "item/lastname": "@triggerOutputs()?['body/vn_lastname']",
+              "item/parentcustomerid_account@odata.bind": "accounts(@{outputs('Create_Account')?['body/accountid']})",
+              "item/emailaddress1": "@triggerOutputs()?['body/vn_email']",
+              "item/firstname": "@triggerOutputs()?['body/vn_firstname']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Create_Opportunities": {
+          "runAfter": {
+            "Create_Contact": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1c8d40b8-ed33-45e8-85e8-b4f99ed188f3"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "vn_opportunities",
+              "item/vn_accountid@odata.bind": "accounts(@{outputs('Create_Account')?['body/accountid']})",
+              "item/vn_approvalstatus": 100000001,
+              "item/vn_estimatedclosedate": "@addDays(utcNow(), 30)",
+              "item/vn_nextfollowupdate": "@addDays(utcNow(), 3)",
+              "item/vn_probability": "@10",
+              "item/vn_stage": 100000000,
+              "item/vn_status": 100000000,
+              "item/vn_topic": "@triggerOutputs()?['body/vn_topic']",
+              "item/vn_estimatedamount": "@triggerOutputs()?['body/vn_estimatedbudget']",
+              "item/vn_originatingleadid@odata.bind": "vn_leads(@{triggerOutputs()?['body/vn_leadid']})",
+              "item/vn_primarycontactid@odata.bind": "contacts(@{outputs('Create_Contact')?['body/contactid']})"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Update_a_row": {
+          "runAfter": {
+            "Create_Opportunities": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "63a69f1b-d0e3-4ad1-8b31-c54399e1695e"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "vn_leads",
+              "recordId": "@triggerOutputs()?['body/vn_leadid']",
+              "item/vn_qualifiedaccountid@odata.bind": "accounts(@{outputs('Create_Contact')?['body/_accountid_value@Microsoft.Dynamics.CRM.lookuplogicalname']})",
+              "item/vn_qualifiedcontactid@odata.bind": "contacts(@{outputs('Create_Contact')?['body/contactid']})",
+              "item/vn_qualifiedon": "@utcNow()",
+              "item/vn_qualifiedopportunityid@odata.bind": "vn_opportunities(@{outputs('Create_Opportunities')?['body/vn_opportunityid']})"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

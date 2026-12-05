@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{10dc588f-19ef-f111-84eb-6045bd08d667}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="vn_topic" select="1" icon="1" preview="1">
+        <row name="result" id="vn_leadid">
+          <cell name="vn_companyname" width="147" />
+          <cell name="vn_firstname" width="135" />
+          <cell name="vn_lastname" width="120" />
+          <cell name="vn_phone" width="107" />
+          <cell name="vn_leadstatus" width="128" />
+          <cell name="vn_leadsource" width="111" />
+          <cell name="vn_rating" width="100" />
+          <cell name="statecode" width="100" />
+          <cell name="createdon" width="105" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="vn_lead">&lt;attribute name="vn_companyname" /&gt;&lt;attribute name="vn_firstname" /&gt;&lt;attribute name="vn_lastname" /&gt;&lt;attribute name="vn_phone" /&gt;&lt;attribute name="vn_leadstatus" /&gt;
+        
+        <attribute name="vn_companyname" /><attribute name="vn_firstname" /><attribute name="vn_lastname" /><attribute name="vn_phone" /><attribute name="vn_leadstatus" /><attribute name="vn_leadid" /><attribute name="vn_rating" /><attribute name="statecode" /><attribute name="createdon" /><attribute name="vn_leadsource" /><filter type="and"><condition attribute="ownerid" operator="eq-userid" /><condition attribute="vn_leadstatus" operator="ne" value="100000002" /></filter></entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="My Open Leads" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
