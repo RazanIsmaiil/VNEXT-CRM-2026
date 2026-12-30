@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "appId": "439635d6-1b2b-45e7-990c-bef407fb9e14",
+  "appDisplayName": "VNEXT Qualify",
+  "region": "prod",
+  "environmentId": "7965ae8f-5705-e91a-b58a-20bc752b2d00",
+  "description": "CA02 - Lead & Opportunity Qualification",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {},
+  "databaseReferences": {
+    "default.cds": {
+      "dataSources": {
+        "leads": {
+          "entitySetName": "vn_leads",
+          "logicalName": "vn_lead"
+        },
+        "accounts": {
+          "entitySetName": "accounts",
+          "logicalName": "account"
+        },
+        "contacts": {
+          "entitySetName": "contacts",
+          "logicalName": "contact"
+        }
+      },
+      "environmentVariableName": ""
+    }
+  }
+}

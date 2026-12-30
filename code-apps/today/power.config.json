@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "appId": "bfb353ab-550c-49e9-89fe-13cc003ea53b",
+  "appDisplayName": "VNEXT Today",
+  "region": "prod",
+  "environmentId": "7965ae8f-5705-e91a-b58a-20bc752b2d00",
+  "description": "CA01 - Daily CRM follow-ups and overdue opportunities (UTC)",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {},
+  "databaseReferences": {
+    "default.cds": {
+      "dataSources": {
+        "opportunities": {
+          "entitySetName": "vn_opportunities",
+          "logicalName": "vn_opportunity"
+        },
+        "leads": {
+          "entitySetName": "vn_leads",
+          "logicalName": "vn_lead"
+        },
+        "tasks": {
+          "entitySetName": "tasks",
+          "logicalName": "task"
+        },
+        "phonecalls": {
+          "entitySetName": "phonecalls",
+          "logicalName": "phonecall"
+        }
+      },
+      "environmentVariableName": ""
+    }
+  }
+}

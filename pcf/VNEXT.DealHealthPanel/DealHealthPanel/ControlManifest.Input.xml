@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="VNEXT" constructor="DealHealthPanel" version="1.0.0" display-name-key="Deal Health Panel" description-key="Read-only deal health indicator based on BR30 UTC rules." control-type="standard">
+    <property name="lastProgressOn" display-name-key="Last Progress On" description-key="Bound to vn_lastprogresson" of-type="DateAndTime.DateAndTime" usage="bound" required="false" />
+    <property name="expectedCloseDate" display-name-key="Expected Close Date" description-key="Bound to vn_expectedclosedate" of-type="DateAndTime.DateOnly" usage="bound" required="false" />
+    <property name="nextFollowupDate" display-name-key="Next Follow-up Date" description-key="Bound to vn_nextfollowupdate" of-type="DateAndTime.DateOnly" usage="bound" required="false" />
+    <property name="stage" display-name-key="Stage" description-key="Bound to vn_stage" of-type="OptionSet" usage="bound" required="false" />
+    <property name="stateCode" display-name-key="State" description-key="Bound to statecode" of-type="OptionSet" usage="bound" required="true" />
+    <property name="nextStep" display-name-key="Next Step" description-key="Bound to vn_nextstep" of-type="SingleLine.Text" usage="bound" required="false" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <css path="css/DealHealthPanel.css" order="1" />
+    </resources>
+  </control>
+</manifest>

@@ -1,0 +1,66 @@
+.dhp-root {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dhp-card {
+    border: 1px solid #d2d0ce;
+    border-left-width: 5px;
+    border-radius: 6px;
+    padding: 12px 14px;
+    background: #ffffff;
+    color: #201f1e;
+}
+
+.dhp-healthy { border-left-color: #107c10; }
+.dhp-risk { border-left-color: #a4262c; }
+.dhp-closed { border-left-color: #605e5c; }
+.dhp-unavailable { border-left-color: #ca5010; }
+
+.dhp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.dhp-label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.dhp-badge {
+    font-weight: 700;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    border: 1px solid currentColor;
+}
+
+.dhp-list {
+    margin: 6px 0 10px 18px;
+    padding: 0;
+    font-size: 13px;
+}
+
+.dhp-ok {
+    margin: 6px 0 10px 0;
+    font-size: 13px;
+}
+
+.dhp-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 4px 12px;
+    font-size: 12px;
+    color: #323130;
+    border-top: 1px solid #edebe9;
+    padding-top: 8px;
+}
+
+.dhp-asof {
+    grid-column: 1 / -1;
+    color: #605e5c;
+    margin-top: 4px;
+}
